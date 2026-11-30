@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nekka Turns 29</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="29 on the 30th. A birthday flip-book for Nekka, November 30, 2026.">
+<meta name="theme-color" content="#EEF4FD">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Quicksand:wght@500;600;700&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="sparklePath" d="M50 2 C55 36 64 45 98 50 C64 55 55 64 50 98 C45 64 36 55 2 50 C36 45 45 36 50 2 Z"/>
+    <path id="heartPath" d="M50 88 C20 66 4 50 4 30 C4 15 16 5 29 5 C39 5 46 11 50 19 C54 11 61 5 71 5 C84 5 96 15 96 30 C96 50 80 66 50 88 Z"/>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  </defs>
+</svg>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__card"><p class="loader__title">Nekka turns 29</p><div class="loader__bar"><span id="loadBar"></span></div></div>
+</div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+<main class="stage" id="stage">
+
+  <!-- 1 · message -->
+  <section class="page" data-page="message" aria-label="You've got a message">
+    <div class="page__in">
+      <svg class="sticker corner-sparkles" viewBox="0 0 200 170" aria-hidden="true" data-intro>
+        <use href="#sparklePath" class="st twinkle" transform="translate(70 40) scale(1.25)"/>
+        <use href="#sparklePath" class="st2 twinkle twinkle--b" transform="translate(10 0) scale(0.6)"/>
+      </svg>
+      <svg class="sticker excl" viewBox="0 0 120 230" aria-hidden="true" data-intro>
+        <path class="st" d="M36 14 C60 2 100 8 102 30 C104 62 82 120 72 146 C66 160 50 158 46 144 C38 114 20 62 22 36 C23 24 28 18 36 14 Z"/>
+        <circle class="st" cx="58" cy="196" r="23"/>
+      </svg>
+      <h1 class="h1" data-intro>Hey Nekka, you've got a message!</h1>
+      <div class="cta-row" data-intro>
+        <button class="btn" type="button" data-go="next">Click here</button>
+        <img class="prop arrow-sign" src="assets/props/marquee-arrow.webp" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · surprise -->
+  <section class="page page--lights" data-page="surprise" aria-label="Are you ready for a surprise?">
+    <img class="prop lights" src="assets/props/string-lights.webp" alt="">
+    <div class="page__in">
+      <svg class="sticker" viewBox="0 0 100 92" width="54" aria-hidden="true" data-in><use href="#heartPath" class="st beat"/></svg>
+      <h2 class="h1" data-in>Are you ready for a surprise?</h2>
+      <button class="btn" type="button" data-go="next" data-in>Yes</button>
+    </div>
+  </section>
+
+  <!-- 3 · hero -->
+  <section class="page page--hero" data-page="hero" aria-label="Neksha, turning 29">
+    <img class="prop fabric" src="assets/props/bunting-fabric.webp" alt="">
+    <img class="prop balloons balloons--l" src="assets/props/balloons-hearts.webp" alt="">
+    <img class="prop balloons balloons--r" src="assets/props/balloons-stars.webp" alt="">
+    <div class="page__in">
+      <h2 class="name" aria-label="Neksha">
+        <span class="nwrap"><img src="assets/clay-n0.png" alt="" width="170" height="210"><img class="prop hat" src="assets/props/party-hat.webp" alt=""></span>
+        <img src="assets/clay-e1.png" alt="" width="170" height="210">
+        <img src="assets/clay-k2.png" alt="" width="170" height="210">
+        <img src="assets/clay-s3.png" alt="" width="170" height="210">
+        <img src="assets/clay-h4.png" alt="" width="170" height="210">
+        <img src="assets/clay-a5.png" alt="" width="170" height="210">
+      </h2>
+      <span class="pill-tag" data-in>TURNING 29</span>
+      <p class="date" data-in>30 · 11 · 2026</p>
+    </div>
+  </section>
+
+  <!-- 4 · 29 on the 30th -->
+  <section class="page" data-page="count" aria-labelledby="tCount">
+    <div class="page__in">
+      <h2 class="h2" id="tCount" data-in>29 on the 30th</h2>
+      <div class="odo-wrap" data-in>
+        <div class="odo" role="img" aria-label="26, 27, 28, 29">
+          <div class="odo__card"><span class="odo__col" id="tensCol"><span>2</span></span></div>
+          <div class="odo__card"><span class="odo__col" id="onesCol"><span>6</span><span>7</span><span>8</span><span>9</span></span></div>
+        </div>
+        <img class="prop champagne" id="champagne" src="assets/props/champagne.webp" alt="Two glasses of champagne">
+      </div>
+      <p class="sub" data-in>Twenty-nine years. Party on the <span class="mark" id="mark">thirtieth</span>. Obviously.</p>
+    </div>
+  </section>
+
+  <!-- 5 · photos (drop 01.jpg ... 06.jpg into assets/photos/) -->
+  <section class="page" data-page="photos" aria-labelledby="tPhotos">
+    <div class="page__in">
+      <h2 class="h2" id="tPhotos" data-in>Happy birthday, Nekka</h2>
+      <div class="snaps">
+        <div class="window" data-in>
+          <div class="window__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="photo" data-photo="assets/photos/01.jpg" data-n="1" data-caption="the early years"></div>
+        </div>
+        <div class="film" id="film">
+          <div class="photo" data-photo="assets/photos/02.jpg" data-n="2" data-caption="that one trip"></div>
+          <div class="photo" data-photo="assets/photos/03.jpg" data-n="3" data-caption="day ones"></div>
+          <div class="photo" data-photo="assets/photos/04.jpg" data-n="4" data-caption="dance floor menace"></div>
+        </div>
+        <img class="prop fav" id="fav" src="assets/props/favorite-person.webp" alt="A torn paper sticker reading: Favorite person">
+      </div>
+      <p class="hand" data-in>tap a photo</p>
+    </div>
+  </section>
+
+  <!-- 6 · album -->
+  <section class="page" data-page="album" aria-labelledby="tAlbum">
+    <div class="page__in">
+      <h2 class="h2" id="tAlbum" data-in>More moments</h2>
+      <div class="album">
+        <figure class="polaroid" style="transform: rotate(-4deg)"><div class="photo" data-photo="assets/photos/05.jpg" data-n="5" data-caption="the group chat, IRL"></div>
+          <svg class="cap" viewBox="0 0 220 46" aria-hidden="true"><text x="110" y="28" text-anchor="middle">the group chat, IRL</text><path pathLength="1" d="M34 38 C80 33 130 41 186 35"/></svg></figure>
+        <figure class="polaroid" style="transform: rotate(4deg)"><div class="photo" data-photo="assets/photos/06.jpg" data-n="6" data-caption="29 and thriving"></div>
+          <svg class="cap" viewBox="0 0 220 46" aria-hidden="true"><text x="110" y="28" text-anchor="middle">29 and thriving</text><path pathLength="1" d="M44 38 C80 33 130 41 176 35"/></svg></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · letter -->
+  <section class="page" data-page="letter" aria-labelledby="tLetter">
+    <div class="page__in">
+      <h2 class="h1" id="tLetter" data-in>Dear Nekka,</h2>
+      <div class="letter" data-in>
+        <p data-line>Happy 29th to our favourite person! Twenty-nine years of you making every room louder, every plan better and every bad day a little funnier.</p>
+        <p data-line>We hope this year brings you good food, good cake, big adventures and zero drama. Never stop being exactly you.</p>
+        <p class="sign" data-line>– everyone who loves you</p>
+        <img class="prop bouquet" id="bouquet" src="assets/props/bouquet.webp" alt="A bouquet of tulips and roses wrapped in kraft paper">
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · wishes -->
+  <section class="page" data-page="wishes" aria-labelledby="tWishes">
+    <div class="page__in">
+      <h2 class="h2" id="tWishes" data-in>Wishes for you</h2>
+      <div class="stack" id="stack" data-in></div>
+      <span class="counter" id="wishCount" data-in>1 / 8</span>
+    </div>
+  </section>
+
+  <!-- 9 · candles -->
+  <section class="page page--navy" data-page="candles" aria-labelledby="tCandles">
+    <div class="page__in">
+      <h2 class="h2" id="tCandles" data-in>Blow out the candles</h2>
+      <div class="cake" id="cake" data-in>
+        <img src="assets/props/cake-hand.webp" alt="A cream cake with cherries, held up on a hand" width="660" height="606">
+      </div>
+      <button class="btn btn--light" id="wishBtn" type="button" data-in>Make a wish, Nekka.</button>
+    </div>
+  </section>
+
+  <!-- 10 · happy -->
+  <section class="page page--disco" data-page="happy" aria-labelledby="finalText">
+    <div class="disco" id="disco" aria-hidden="true"><img class="prop" src="assets/props/disco-ball.webp" alt=""></div>
+    <div class="page__in">
+      <p class="h1 final" id="finalText">Happy 29th, Nekka.</p>
+    </div>
+  </section>
+
+  <!-- 11 · invite -->
+  <section class="page" data-page="invite" aria-label="Level up unlocked. Have a legendary birthday?">
+    <div class="page__in">
+      <img class="prop teddies" src="assets/props/teddies.webp" alt="A teddy bear and a bunny in party hats, hugging" data-in>
+      <p class="bubble" data-in><svg viewBox="0 0 100 92" aria-hidden="true"><use href="#heartPath" fill="#24478F" class="beat"/></svg>Level up unlocked. Have a legendary birthday?</p>
+      <div class="choices" data-in>
+        <button class="btn" id="yesBtn" type="button">Yes!</button>
+        <button class="btn btn--ghost" id="noBtn" type="button">no</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · see you there -->
+  <section class="page" data-page="final" aria-labelledby="tYey">
+    <div class="page__in">
+      <svg class="sticker flower" viewBox="0 0 100 100" aria-hidden="true" data-in>
+        <g class="st2"><circle cx="50" cy="24" r="20"/><circle cx="75" cy="42" r="20"/><circle cx="66" cy="72" r="20"/><circle cx="34" cy="72" r="20"/><circle cx="25" cy="42" r="20"/></g>
+        <circle cx="50" cy="50" r="13" fill="#FFFFFF" stroke="#24478F" stroke-width="3"/>
+      </svg>
+      <h2 class="h1 yey" id="tYey" data-in>Yey! Let's go, Nekka! Happy birthday once again!!. </h2>
+      <p class="footer-line" data-in> Nov 30, 2026 — with all the love.</p>
+      <button class="btn btn--small" id="throwBtn" type="button" data-in>Throw confetti</button>
+    </div>
+  </section>
+</main>
+
+<nav class="nav" id="nav" aria-label="Pages"><div class="nav__dots" id="dots"></div><span class="nav__count" id="count">1 / 12</span></nav>
+<div class="hint" id="hint" aria-hidden="true"><span class="hint__mouse"></span>scroll</div>
+
+<div class="overlay" id="overlay" hidden><div class="overlay__item" id="overlayItem" role="dialog" aria-modal="true" aria-label="Photo"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
